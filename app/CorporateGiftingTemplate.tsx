@@ -1,5 +1,4 @@
 "use client";
-import { useTranslations } from "next-intl";
 
 import React, { useState, useEffect } from "react";
 import {
@@ -120,7 +119,7 @@ const safeParseFaqs = (data: any, defaultData: any[]): any[] => {
   return defaultData;
 };
 
-export default function LuxuryLandingPage({ data }: {data: any;}) {const t = useTranslations();
+export default function LuxuryLandingPage({ data }: {data: any;}) {
   console.log("data is", data);
 
   // Extract data from config
@@ -135,141 +134,141 @@ export default function LuxuryLandingPage({ data }: {data: any;}) {const t = use
   const contactInfo = data?.contactInfo || {};
 
   // Default values
-  const companyName = basicInfo.companyName || t("corporate-gifting-template.giftify");
+  const companyName = basicInfo.companyName || "GIFTIFY";
   const companyLogo = basicInfo.logo || "https://bitbusters.netlify.app/logo.png";
-  const companyTagline = basicInfo.tagline || t("corporate-gifting-template.luxuryCorporateGifting");
+  const companyTagline = basicInfo.tagline || "Luxury Corporate Gifting";
 
   // Hero Section
-  const heroTitle = heroSection.title || t("corporate-gifting-template.curateThePerfect");
-  const heroHighlight = heroSection.highlight || t("corporate-gifting-template.impression");
-  const heroDescription = heroSection.description || t("corporate-gifting-template.delightClientsEmployeesAndLoved");
+  const heroTitle = heroSection.title || "Curate The Perfect";
+  const heroHighlight = heroSection.highlight || "Impression";
+  const heroDescription = heroSection.description || "Delight clients, employees, and loved ones with our curated luxury gifting experiences.";
 
-  const heroButtonText = heroSection.buttonText || t("corporate-gifting-template.exploreGifts");
+  const heroButtonText = heroSection.buttonText || "Explore Gifts";
   const heroImage = heroSection.image ||
   "https://www.thegoodroad.in/cdn/shop/files/S_P_7561web.jpg?v=1737103898";
-  const heroPriceLabel = heroSection.priceLabel || t("corporate-gifting-template.from999");
-  const heroBottomText = heroSection.bottomText || t("corporate-gifting-template.premiumCuratedGifts");
+  const heroPriceLabel = heroSection.priceLabel || "From ₹999";
+  const heroBottomText = heroSection.bottomText || "Premium Curated Gifts";
 
   // Stats
   const stat1Number = heroSection.stat1Number || "150+";
-  const stat1Label = heroSection.stat1Label || t("corporate-gifting-template.luxuryBrands");
-  const stat2Number = heroSection.stat2Number || t("corporate-gifting-template.10k");
-  const stat2Label = heroSection.stat2Label || t("corporate-gifting-template.happyClients");
+  const stat1Label = heroSection.stat1Label || "Luxury Brands";
+  const stat2Number = heroSection.stat2Number || "10K+";
+  const stat2Label = heroSection.stat2Label || "Happy Clients";
   const stat3Number = heroSection.stat3Number || "4.9★";
-  const stat3Label = heroSection.stat3Label || t("corporate-gifting-template.customerRating");
+  const stat3Label = heroSection.stat3Label || "Customer Rating";
 
   // About Section
-  const aboutBadge = aboutSection.badge || t("corporate-gifting-template.craftedWithCare");
-  const aboutTitle = aboutSection.title || t("corporate-gifting-template.theSubtleArtOf");
-  const aboutHighlight = aboutSection.highlight || t("corporate-gifting-template.makingThemFeelSpecial");
-  const aboutDescription = aboutSection.description || t("corporate-gifting-template.weBelieveThatTheUnboxing");
+  const aboutBadge = aboutSection.badge || "Crafted With Care";
+  const aboutTitle = aboutSection.title || "The Subtle Art Of";
+  const aboutHighlight = aboutSection.highlight || "Making Them Feel Special";
+  const aboutDescription = aboutSection.description || "We believe that the unboxing experience is as important as the gift itself. Each item is handpicked and wrapped with precision.";
 
   const aboutImage = aboutSection.image ||
   "https://m.media-amazon.com/images/I/910JoLxRjoL._AC_UF894,1000_QL80_.jpg";
 
   // Gifts Section
-  const giftsBadge = giftsSection.badge || t("corporate-gifting-template.ourMasterpieces");
-  const giftsTitle = giftsSection.title || t("corporate-gifting-template.curated");
-  const giftsHighlight = giftsSection.highlight || t("corporate-gifting-template.collection");
+  const giftsBadge = giftsSection.badge || "Our Masterpieces";
+  const giftsTitle = giftsSection.title || "Curated";
+  const giftsHighlight = giftsSection.highlight || "Collection";
 
   // Default gifts
   const defaultGifts = [
   {
     id: 1,
-    title: t("corporate-gifting-template.luxuryChocolateHamper"),
+    title: "Luxury Chocolate Hamper",
     price: "₹3499",
-    desc: t("corporate-gifting-template.aCuratedBoxOfArtisanal"),
+    desc: "A curated box of artisanal chocolates and confections.",
     image: "https://chocolove.in/cdn/shop/files/Nutlover_gifthamoer.jpg?v=1725903118"
   },
   {
     id: 2,
-    title: t("corporate-gifting-template.botanicalHomeFragrance"),
+    title: "Botanical Home Fragrance",
     price: "₹2899",
-    desc: t("corporate-gifting-template.handPouredArtisanCandlesInfusedWith"),
+    desc: "Hand-poured artisan candles infused with essential oils.",
     image: "https://auradecor.co.in/cdn/shop/files/117.jpg?v=1780648378"
   },
   {
     id: 3,
-    title: t("corporate-gifting-template.signatureDeskAccessories"),
+    title: "Signature Desk Accessories",
     price: "₹5999",
-    desc: t("corporate-gifting-template.premiumLeatherBoundDiaryAndWeighted"),
+    desc: "Premium leather-bound diary and weighted pen set.",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJz6EvtFtxNOpoKsCEpcMps8COx4LhBfIgCNfT_J_wEfCxSMXrDHdGAHY9&s=10"
   },
   {
     id: 4,
-    title: t("corporate-gifting-template.crystalWellnessKit"),
+    title: "Crystal Wellness Kit",
     price: "₹4299",
-    desc: t("corporate-gifting-template.himalayanBathSaltsAmethystRollers"),
+    desc: "Himalayan bath salts, amethyst rollers, and more.",
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7GIOe0kEPkEVdnb_G0WyshfLRgYuSvqnOBdnP4ma5YPTS22CYGTgpk4o&s=10"
   }];
 
   const gifts = safeParseArray(giftsSection?.gifts, defaultGifts);
 
   // Testimonials Section
-  const testimonialsBadge = testimonialsSection.badge || t("corporate-gifting-template.testimonials");
-  const testimonialsTitle = testimonialsSection.title || t("corporate-gifting-template.lovedBy");
-  const testimonialsHighlight = testimonialsSection.highlight || t("corporate-gifting-template.clients");
+  const testimonialsBadge = testimonialsSection.badge || "Testimonials";
+  const testimonialsTitle = testimonialsSection.title || "Loved By";
+  const testimonialsHighlight = testimonialsSection.highlight || "Clients";
 
   const defaultTestimonials = [
   {
     id: 1,
-    name: t("corporate-gifting-template.sarahJenkins"),
-    designation: t("corporate-gifting-template.hrDirectorTechflow"),
-    quote: t("corporate-gifting-template.usingGiftifyCompletelyTransformedOur")
+    name: "Sarah Jenkins",
+    designation: "HR Director, TechFlow",
+    quote: "Using GIFTIFY completely transformed our corporate gifting strategy. The team loved the personalized touch."
   },
   {
     id: 2,
-    name: t("corporate-gifting-template.davidChen"),
-    designation: t("corporate-gifting-template.ceoInnovatex"),
-    quote: t("corporate-gifting-template.theEasiestPlatformWeveUsed")
+    name: "David Chen",
+    designation: "CEO, InnovateX",
+    quote: "The easiest platform we've used for bulk gifting. Exceptional quality and service."
   },
   {
     id: 3,
-    name: t("corporate-gifting-template.emilyRodriguez"),
-    designation: t("corporate-gifting-template.operationsSphere"),
-    quote: t("corporate-gifting-template.whenTheThankYouNotes")
+    name: "Emily Rodriguez",
+    designation: "Operations, Sphere",
+    quote: "When the thank-you notes started pouring in, we knew we made the right choice."
   }];
 
   const testimonials = safeParseTestimonials(testimonialsSection?.testimonials, defaultTestimonials);
 
   // FAQ Section
-  const faqBadge = faqSection.badge || t("corporate-gifting-template.faqs");
-  const faqTitle = faqSection.title || t("corporate-gifting-template.your");
-  const faqHighlight = faqSection.highlight || t("corporate-gifting-template.questions");
+  const faqBadge = faqSection.badge || "FAQs";
+  const faqTitle = faqSection.title || "Your";
+  const faqHighlight = faqSection.highlight || "Questions";
 
   const defaultFaqs = [
   {
-    question: t("corporate-gifting-template.howDoIStartSending"),
-    answer: t("corporate-gifting-template.simplyCreateAConciergeAccount")
+    question: "How do I start sending gifts?",
+    answer: "Simply create a concierge account, select your gifts, and we'll handle the rest with white-glove service."
   },
   {
-    question: t("corporate-gifting-template.canICustomizeTheGifts"),
-    answer: t("corporate-gifting-template.absolutelyWeOfferBespokeBranding")
+    question: "Can I customize the gifts?",
+    answer: "Absolutely! We offer bespoke branding, custom packaging, and personalized messages for each recipient."
   },
   {
-    question: t("corporate-gifting-template.doYouOfferInternationalWhiteGlove"),
-    answer: t("corporate-gifting-template.yesWeSupportPremiumTracked")
+    question: "Do you offer international shipping?",
+    answer: "Yes, we support premium tracked shipping to over 50 countries with express delivery options."
   },
   {
-    question: t("corporate-gifting-template.whatHappensIfARecipient"),
-    answer: t("corporate-gifting-template.youOnlyPayForGifts")
+    question: "What happens if a recipient isn't home?",
+    answer: "You only pay for gifts that are successfully delivered. We offer flexible delivery options."
   }];
 
   const faqs = safeParseFaqs(faqSection?.faqs, defaultFaqs);
 
   // Footer Section
-  const footerCompanyName = footerSection.companyName || t("corporate-gifting-template.giftify_2");
+  const footerCompanyName = footerSection.companyName || "GIFTIFY";
   const footerLogo = footerSection.logo || "https://bitbusters.netlify.app/logo.png";
-  const footerDescription = footerSection.description || t("corporate-gifting-template.elevatingCorporateRelationshipsThroughThe");
+  const footerDescription = footerSection.description || "Elevating corporate relationships through the art of thoughtful gifting.";
 
-  const footerQuickLinksLabel = footerSection.quickLinksLabel || t("corporate-gifting-template.quickLinks");
-  const footerContactLabel = footerSection.contactLabel || t("corporate-gifting-template.contact");
+  const footerQuickLinksLabel = footerSection.quickLinksLabel || "Quick Links";
+  const footerContactLabel = footerSection.contactLabel || "Contact";
   const footerCopyright = footerSection.copyright || `© ${new Date().getFullYear()} GIFTIFY. All rights reserved.`;
 
   // Contact Info
-  const phone = contactInfo.phone || t("corporate-gifting-template.1800LuxGift");
+  const phone = contactInfo.phone || "1800-LUX-GIFT";
   const email = contactInfo.email || "vip@giftify.com";
-  const address = contactInfo.address || t("corporate-gifting-template.5thAvenueNewYorkNy");
+  const address = contactInfo.address || "5th Avenue, New York, NY";
   const whatsappNumber = contactInfo.whatsapp || "1234567890";
 
   // Social Links
@@ -288,10 +287,10 @@ export default function LuxuryLandingPage({ data }: {data: any;}) {const t = use
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {const t = useTranslations();
+  const scrollToSection = (id: string) => {
     setIsMobileMenuOpen(false);
     const element = document.getElementById(id);
-    if (element) element.scrollIntoView({ behavior: t("corporate-gifting-template.smooth") });
+    if (element) element.scrollIntoView({ behavior: "smooth" });
   };
 
   const nextTestimonial = () => setTestimIndex((prev) => (prev + 1) % testimonials.length);
@@ -367,7 +366,7 @@ export default function LuxuryLandingPage({ data }: {data: any;}) {const t = use
             </div>
 
             <div className="hidden md:flex space-x-10 items-center">
-              {[t("corporate-gifting-template.home"), t("corporate-gifting-template.about"), t("corporate-gifting-template.gifts"), t("corporate-gifting-template.testimonials_2"), t("corporate-gifting-template.faqs_2")].map((item) =>
+              {["Home", "About", "Gifts", "Testimonials", "FAQs"].map((item) =>
               <button key={item} onClick={() => scrollToSection(item.toLowerCase())}
               className="text-[#676767] hover:text-[#FF7A45] font-sans font-medium text-sm tracking-widest uppercase transition-colors relative group">
                   {item}
@@ -395,7 +394,7 @@ export default function LuxuryLandingPage({ data }: {data: any;}) {const t = use
           {/* Mobile Menu */}
           <div className={`md:hidden absolute top-20 left-0 w-full bg-white/80 backdrop-blur-2xl rounded-3xl shadow-2xl border border-white/50 transition-all duration-300 overflow-hidden ${isMobileMenuOpen ? 'max-h-96 opacity-100 p-6' : 'max-h-0 opacity-0 p-0'}`}>
              <div className="flex flex-col space-y-4">
-              {[t("corporate-gifting-template.home_2"), t("corporate-gifting-template.about_2"), t("corporate-gifting-template.gifts_2"), t("corporate-gifting-template.testimonials_3"), t("corporate-gifting-template.faqs_3")].map((item) =>
+              {["Home", "About", "Gifts", "Testimonials", "FAQs"].map((item) =>
               <button key={item} onClick={() => scrollToSection(item.toLowerCase())} className="text-left text-lg font-serif font-medium text-[#2F2B28] hover:text-[#FF7A45]">
                   {item}
                 </button>
@@ -475,7 +474,7 @@ export default function LuxuryLandingPage({ data }: {data: any;}) {const t = use
                     <div className="relative rounded-[40px] bg-white/30 backdrop-blur-2xl border border-white/50 p-3 overflow-hidden">
                       <img
                         src={heroImage}
-                        alt={t("corporate-gifting-template.luxuryGift")}
+                        alt="Luxury Gift"
                         className="w-full h-[350px] xl:h-[500px] object-cover rounded-[30px] group-hover:scale-105 duration-700" />
                       
                       <div className="absolute top-8 right-8 rounded-full bg-white/20 backdrop-blur-xl border border-white/40 px-5 py-2">
@@ -502,7 +501,7 @@ export default function LuxuryLandingPage({ data }: {data: any;}) {const t = use
                 <div className="absolute inset-0 bg-gradient-to-tr from-[#FF7A45]/10 to-transparent rounded-[32px] transform -rotate-3 scale-105 group-hover:rotate-0 transition-transform duration-700"></div>
                 <Image
                   src={aboutImage}
-                  alt={t("corporate-gifting-template.luxuryPackaging")}
+                  alt="Luxury Packaging"
                   width={800}
                   height={900}
                   unoptimized
@@ -656,7 +655,7 @@ export default function LuxuryLandingPage({ data }: {data: any;}) {const t = use
               <div className="sm:w-1/3">
                 <h4 className="text-[#2F2B28] font-serif text-xl mb-8">{footerQuickLinksLabel}</h4>
                 <ul className="space-y-4">
-                  {[t("corporate-gifting-template.home_3"), t("corporate-gifting-template.about_3"), t("corporate-gifting-template.gifts_3"), t("corporate-gifting-template.testimonials_4"), t("corporate-gifting-template.faqs_4")].map((link) =>
+                  {["Home", "About", "Gifts", "Testimonials", "FAQs"].map((link) =>
                   <li key={link}>
                       <button onClick={() => scrollToSection(link.toLowerCase())} className="text-[#676767] hover:text-[#FF7A45] font-sans font-light transition-all relative group inline-block">
                         {link}
@@ -704,5 +703,4 @@ export default function LuxuryLandingPage({ data }: {data: any;}) {const t = use
 
       </div>
     </>);
-
 }
